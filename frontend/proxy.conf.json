@@ -1,0 +1,14 @@
+{
+  "/assets/download/**": {
+    "target": "http://127.0.0.1:7720",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "warn"
+  },
+  "/assets/upload/**": {
+    "target": "http://127.0.0.1:7720",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "warn"
+  }
+}

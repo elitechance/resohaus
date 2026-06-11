@@ -1,0 +1,80 @@
+/* @import rules must come first */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Resohaus theme — option β (flat white, hairline-driven). Confirmed 2026-05-07.
+   See personal/docs/resohaus/plans/adjustments-01/overview.md. */
+
+:root {
+  /* Palette */
+  --lokal-bg:        #ffffff;
+  --lokal-surface:   #ffffff;        /* cards = bg; hairline does the separation */
+  --lokal-ink:       #6c6c6a;        /* warm medium-gray body text */
+  --lokal-ink-muted: #9a9a98;
+  --lokal-muted:     #9a9a98;        /* legacy alias — keep until call sites migrate */
+  --lokal-border:    #d9d8d2;        /* warm hairline */
+
+  /* Brand */
+  --lokal-primary:           #6c6c6a;
+  --lokal-primary-contrast:  #ffffff;
+  --lokal-success:           #6c6c6a;
+  --lokal-danger:            #b34646;
+  --lokal-warning:           #c08a2e;
+
+  /* Geometry */
+  --lokal-radius:        4px;
+  --lokal-tracking-wide: 0.08em;
+
+  /* Spacing scale */
+  --lokal-gap-xs: 4px;
+  --lokal-gap-sm: 8px;
+  --lokal-gap-md: 16px;
+  --lokal-gap-lg: 24px;
+  --lokal-gap-xl: 40px;
+
+  /* Typography — VT323 retro pixel mono (loaded via Google Fonts in index.html).
+     Falls back to system monospace stack until the web font lands. */
+  --lokal-font: "VT323", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Map Ionic tokens onto our --lokal-* contract */
+  --ion-background-color:        var(--lokal-bg);
+  --ion-text-color:              var(--lokal-ink);
+  --ion-color-primary:           var(--lokal-primary);
+  --ion-color-primary-contrast:  var(--lokal-primary-contrast);
+  --ion-color-success:           var(--lokal-success);
+  --ion-color-danger:            var(--lokal-danger);
+  --ion-color-warning:           var(--lokal-warning);
+  --ion-font-family:             var(--lokal-font);
+  --ion-card-background:         var(--lokal-surface);
+}
+
+body {
+  font-family: var(--lokal-font);
+  color: var(--lokal-ink);
+  background: var(--lokal-bg);
+}
+
+/* Strip Ionic's default toolbar shadow — hairline border below it does the job. */
+ion-toolbar { box-shadow: none !important; }
+
+/* Default ion-card to a flat panel with hairline border (option β). */
+ion-card {
+  box-shadow: none;
+  border: 1px solid var(--lokal-border);
+  border-radius: var(--lokal-radius);
+}
+
+/* Inline page title used under the shared page-header component. */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin: 12px 0 24px;
+  color: var(--lokal-ink);
+}

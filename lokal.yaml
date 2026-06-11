@@ -1,0 +1,95 @@
+project:
+  name: "Resohaus"
+  slug: "resohaus"
+  tenant_id: "TENANT-RESOHAUS"
+
+cloudflare:
+  account: marketplace_nonprod
+
+app:
+  worker:
+    dir: ./worker
+    modules:
+      - name: auth
+        features:
+          password: true
+          oauth: []
+          passkey: false
+      - name: assets
+
+  d1:
+    name: resohaus
+    migrations: ./worker/d1/migrations
+    seeds: ./worker/d1/seeds
+
+  builds:
+    frontend:
+      kind: web
+      cwd: .
+      framework: ionic-angular
+      services:
+        graphql: frontend/src/app/services/graphql.service.ts
+        auth: frontend/src/app/services/auth.service.ts
+      command:
+        local: npx nx build frontend --configuration development
+        dev: npx nx build frontend --configuration development
+        qa: npx nx build frontend --configuration production
+        prod: npx nx build frontend --configuration production
+      outputs:
+        - dist/frontend/browser
+    worker:
+      kind: worker
+      cwd: .
+      command:
+        local: npx nx build worker
+        dev: npx nx build worker
+        qa: npx nx build worker
+        prod: npx nx build worker
+      outputs:
+        - dist/worker
+
+local:
+  default_profile: default
+  processes:
+    worker:
+      kind: worker
+      cwd: .
+      command: npx lokal cf worker sim --project resohaus --worker-dir ./worker --port 7720
+      ready:
+        type: graphql
+        url: http://127.0.0.1:7720/graphql
+        query: "query { health }"
+      restart: never
+    frontend:
+      kind: frontend
+      cwd: ./frontend
+      command: npx ionic serve --port 7020 --no-open
+      depends_on:
+        - worker
+      ready:
+        type: http
+        url: http://127.0.0.1:7020
+      restart: never
+  profiles:
+    default:
+      build: []
+      run:
+        - worker
+        - frontend
+
+environments:
+  local:
+    worker_port: 7720
+    frontend_port: 7020
+  dev:
+    domain: dev-resohaus.lokalbase.app
+  qa:
+    domain: qa-resohaus.lokalbase.app
+  prod:
+    domain: resohaus.lokalbase.app
+
+secrets:
+  - JWT_SECRET
+  - STRIPE_SECRET_KEY
+  - STRIPE_WEBHOOK_SECRET
+  - RESEND_API_KEY

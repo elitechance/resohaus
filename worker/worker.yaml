@@ -1,0 +1,24 @@
+worker:
+  name: resohaus
+  compatibility_date: "2026-03-02"
+
+d1:
+  database: resohaus
+
+modules:
+  builtin:
+    - name: auth
+      features:
+        password: true
+        oauth: []
+        passkey: false
+    - name: assets
+  custom:
+    schema: schema/
+    d1: d1/
+    resolvers: resolvers/
+
+auth:
+  provider: email
+  jwt_expiry: 15m
+  refresh_expiry: 7d

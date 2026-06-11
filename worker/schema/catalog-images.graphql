@@ -1,0 +1,22 @@
+input AttachProductImageInput {
+  productId: ID!
+  assetId: ID!
+  altText: String
+  position: Int
+}
+
+input AdminUploadProductImageInput {
+  productId: ID!
+  fileName: String!
+  mimeType: String!
+  base64Data: String!
+  altText: String
+  position: Int
+}
+
+extend type Mutation {
+  adminAttachProductImage(input: AttachProductImageInput!): ProductImage!
+  adminUploadProductImage(input: AdminUploadProductImageInput!): ProductImage!
+  adminDetachProductImage(productImageId: ID!, trash: Boolean): Boolean!
+  adminReorderProductImages(productId: ID!, orderedIds: [ID!]!): [ProductImage!]!
+}

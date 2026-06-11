@@ -1,0 +1,62 @@
+enum ProductStatus {
+  draft
+  active
+  archived
+}
+
+type Product {
+  id: ID!
+  tenantId: String!
+  slug: String!
+  name: String!
+  tagline: String
+  description: String
+  status: ProductStatus!
+  basePriceCents: Int!
+  currency: String!
+  isTaxExempt: Boolean!
+  isCustomizable: Boolean!
+  customizationTextEnabled: Boolean!
+  customizationPhotoEnabled: Boolean!
+  variants: [ProductVariant!]!
+  images: [ProductImage!]!
+  categories: [Category!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProductVariant {
+  id: ID!
+  productId: ID!
+  sku: String!
+  optionLabel: String!
+  priceCents: Int!
+  weightG: Int
+  createdAt: String!
+}
+
+type ProductImage {
+  id: ID!
+  productId: ID!
+  assetId: ID!
+  altText: String
+  position: Int!
+  url: String
+}
+
+type Category {
+  id: ID!
+  tenantId: String!
+  parentId: ID
+  slug: String!
+  name: String!
+  sortOrder: Int!
+  imageUrl: String
+}
+
+extend type Query {
+  listProducts(categoryId: ID, status: ProductStatus): [Product!]!
+  getProduct(slug: String!): Product
+  listCategories: [Category!]!
+  searchProducts(query: String!): [Product!]!
+}

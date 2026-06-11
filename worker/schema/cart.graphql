@@ -1,0 +1,112 @@
+type CartItem {
+  id: ID!
+  variantId: ID!
+  productSlug: String!
+  productName: String!
+  variantLabel: String!
+  qty: Int!
+  unitPriceCents: Int!
+  lineTotalCents: Int!
+  isTaxExempt: Boolean!
+  customizationText: String
+  customizationPhotoAssetId: ID
+  customizationPhotoUrl: String
+}
+
+type CartDiscount {
+  id: ID!
+  code: String!
+  type: String!
+  value: Int!
+}
+
+type CartReservation {
+  variantId: ID!
+  qty: Int!
+  expiresAt: String!
+}
+
+type Cart {
+  id: ID!
+  sessionToken: String!
+  customerId: ID
+  status: String!
+  currency: String!
+  items: [CartItem!]!
+  discountCode: CartDiscount
+  subtotalCents: Int!
+  taxCents: Int!
+  discountCents: Int!
+  shippingCents: Int!
+  totalCents: Int!
+  reservations: [CartReservation!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type OutOfStock {
+  variantId: ID!
+  available: Int!
+  requested: Int!
+}
+
+union AddToCartResult = Cart | OutOfStock
+
+input CustomizationInput {
+  text: String!
+  photoAssetId: ID
+}
+
+input AddToCartInput {
+  sessionToken: String!
+  variantId: ID!
+  qty: Int!
+  customization: CustomizationInput
+}
+
+input UpdateCartItemInput {
+  sessionToken: String!
+  itemId: ID!
+  qty: Int!
+}
+
+input RemoveCartItemInput {
+  sessionToken: String!
+  itemId: ID!
+}
+
+input AddCartDiscountInput {
+  sessionToken: String!
+  code: String!
+}
+
+input AddCustomizationPhotoInput {
+  sessionToken: String!
+  fileName: String!
+  mimeType: String!
+  base64Data: String!
+}
+
+type CustomizationPhotoUploaded {
+  assetId: ID!
+  url: String!
+}
+
+extend type Query {
+  getCart(sessionToken: String!): Cart
+}
+
+extend type Mutation {
+  addToCart(input: AddToCartInput!): AddToCartResult!
+  updateCartItem(input: UpdateCartItemInput!): Cart!
+  removeCartItem(input: RemoveCartItemInput!): Cart!
+  addCartDiscount(input: AddCartDiscountInput!): Cart!
+  addCustomizationPhoto(input: AddCustomizationPhotoInput!): CustomizationPhotoUploaded!
+  adminAdjustStock(variantId: ID!, delta: Int!): Int!
+  adminCreateTestOrder(number: String!, customerEmail: String!): TestOrder!
+}
+
+type TestOrder {
+  id: ID!
+  number: String!
+}

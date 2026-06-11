@@ -1,0 +1,86 @@
+type Order {
+  id: ID!
+  number: String!
+  status: String!
+  customerEmail: String
+  subtotalCents: Int!
+  taxCents: Int!
+  shippingCents: Int!
+  discountCents: Int!
+  totalCents: Int!
+  refundedAmountCents: Int!
+  currency: String!
+  stripePaymentIntentId: String
+  shippingAddress: OrderAddress
+  items: [OrderItem!]!
+  events: [OrderEvent!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type OrderItem {
+  id: ID!
+  variantId: ID!
+  productName: String!
+  variantLabel: String!
+  qty: Int!
+  unitPriceCents: Int!
+  lineTotalCents: Int!
+  customizationText: String
+  customizationPhotoAssetId: ID
+  customizationPhotoUrl: String
+}
+
+type OrderEvent {
+  id: ID!
+  type: String!
+  payload: String
+  createdBy: String
+  createdAt: String!
+}
+
+type OrderAddress {
+  line1: String!
+  line2: String
+  city: String!
+  region: String
+  postal: String!
+  country: String!
+}
+
+type Address {
+  id: ID!
+  customerId: ID!
+  kind: String!
+  line1: String!
+  line2: String
+  city: String!
+  region: String
+  postal: String!
+  country: String!
+  isDefault: Boolean!
+}
+
+input AddressInput {
+  kind: String!
+  line1: String!
+  line2: String
+  city: String!
+  region: String
+  postal: String!
+  country: String!
+  isDefault: Boolean
+}
+
+extend type Query {
+  listMyOrders: [Order!]!
+  getMyOrder(id: ID!): Order
+  getOrderByNumber(number: String!, email: String): Order
+  listMyAddresses: [Address!]!
+}
+
+extend type Mutation {
+  createAddress(input: AddressInput!): Address!
+  updateAddress(id: ID!, input: AddressInput!): Address!
+  removeAddress(id: ID!): Boolean!
+}

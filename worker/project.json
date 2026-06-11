@@ -1,0 +1,24 @@
+{
+  "name": "worker",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "worker",
+  "tags": [],
+  "targets": {
+    "build": {
+      "command": "npx tsc -p worker/tsconfig.json --noEmit"
+    },
+    "dev": {
+      "command": "npx lokal cf worker sim --project resohaus --worker-dir ./worker --port 7720"
+    },
+    "deploy": {
+      "command": "npx lokal cf worker deploy --project resohaus"
+    },
+    "migrate": {
+      "command": "npx lokal cf db migrate --local --project resohaus"
+    },
+    "test": {
+      "command": "npx vitest run --config worker/vitest.config.ts"
+    }
+  }
+}

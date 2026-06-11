@@ -1,0 +1,23 @@
+input ShippingAddressInput {
+  line1: String!
+  line2: String
+  city: String!
+  region: String
+  postal: String!
+  country: String!
+}
+
+input CreateCheckoutSessionInput {
+  sessionToken: String!
+  customerEmail: String!
+  shippingAddress: ShippingAddressInput!
+}
+
+type CheckoutSession {
+  id: String!
+  url: String!
+}
+
+extend type Mutation {
+  createCheckoutSession(input: CreateCheckoutSessionInput!): CheckoutSession!
+}

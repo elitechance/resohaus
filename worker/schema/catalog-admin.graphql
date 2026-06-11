@@ -1,0 +1,71 @@
+input AdminCreateProductInput {
+  slug: String!
+  name: String!
+  tagline: String
+  description: String
+  status: ProductStatus
+  basePriceCents: Int!
+  currency: String
+  isTaxExempt: Boolean
+  # Legacy umbrella flag — when set true and the granular flags are unset,
+  # both text + photo are enabled. Prefer the granular flags below.
+  isCustomizable: Boolean
+  customizationTextEnabled: Boolean
+  customizationPhotoEnabled: Boolean
+  categoryIds: [ID!]
+}
+
+input AdminUpdateProductInput {
+  slug: String
+  name: String
+  tagline: String
+  description: String
+  status: ProductStatus
+  basePriceCents: Int
+  currency: String
+  isTaxExempt: Boolean
+  isCustomizable: Boolean
+  customizationTextEnabled: Boolean
+  customizationPhotoEnabled: Boolean
+  categoryIds: [ID!]
+}
+
+input AdminUpsertVariantInput {
+  productId: ID!
+  sku: String!
+  optionLabel: String!
+  priceCents: Int!
+  weightG: Int
+}
+
+input AdminCreateCategoryInput {
+  parentId: ID
+  slug: String!
+  name: String!
+  sortOrder: Int
+  imageUrl: String
+}
+
+input AdminUpdateCategoryInput {
+  parentId: ID
+  slug: String
+  name: String
+  sortOrder: Int
+  imageUrl: String
+}
+
+extend type Query {
+  adminListProducts(status: [ProductStatus!]): [Product!]!
+  adminGetProduct(id: ID!): Product
+}
+
+extend type Mutation {
+  adminCreateProduct(input: AdminCreateProductInput!): Product!
+  adminUpdateProduct(id: ID!, input: AdminUpdateProductInput!): Product!
+  adminArchiveProduct(id: ID!): Product!
+  adminUpsertVariant(input: AdminUpsertVariantInput!): ProductVariant!
+  adminDeleteVariant(id: ID!): Boolean!
+  adminCreateCategory(input: AdminCreateCategoryInput!): Category!
+  adminUpdateCategory(id: ID!, input: AdminUpdateCategoryInput!): Category!
+  adminDeleteCategory(id: ID!): Boolean!
+}

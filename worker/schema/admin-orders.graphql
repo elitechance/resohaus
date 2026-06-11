@@ -1,0 +1,21 @@
+input AdminUpdateOrderStatusInput {
+  status: String!
+  trackingNumber: String
+  trackingCarrier: String
+  note: String
+}
+
+input AdminRefundOrderInput {
+  amountCents: Int
+  reason: String
+}
+
+extend type Query {
+  adminListOrders(status: [String!], q: String): [Order!]!
+  adminGetOrder(id: ID!): Order
+}
+
+extend type Mutation {
+  adminUpdateOrderStatus(id: ID!, input: AdminUpdateOrderStatusInput!): Order!
+  createRefundOnOrder(id: ID!, input: AdminRefundOrderInput!): Order!
+}

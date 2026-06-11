@@ -1,0 +1,46 @@
+# See https://help.github.com/ignore-files/ for more about ignoring files.
+
+# Compiled output
+dist
+tmp
+out-tsc
+.angular
+.nx/cache
+.nx/workspace-data
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+coverage
+playwright-report
+test-results
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Wrangler / lokal local state
+.wrangler
+.lokal
+.dist/

@@ -1,0 +1,106 @@
+type DiscountCode {
+  id: ID!
+  code: String!
+  type: String!
+  value: Int!
+  usageLimit: Int
+  usedCount: Int!
+  expiresAt: String
+  createdAt: String!
+}
+
+input AdminCreateDiscountInput {
+  code: String!
+  type: String!
+  value: Int!
+  usageLimit: Int
+  expiresAt: String
+}
+
+input AdminUpdateDiscountInput {
+  value: Int
+  usageLimit: Int
+  expiresAt: String
+}
+
+type ShippingMethod {
+  id: ID!
+  name: String!
+  priceCents: Int!
+  conditions: String
+  isActive: Boolean!
+}
+
+input AdminUpsertShippingMethodInput {
+  name: String!
+  priceCents: Int!
+  conditionsJson: String
+  isActive: Boolean
+}
+
+type ShopSettings {
+  id: ID!
+  shopName: String!
+  currency: String!
+  taxRateBps: Int!
+  inventoryReservationTtlSeconds: Int!
+  themePrimary: String!
+  themeBg: String!
+  themeSurface: String!
+  themeInk: String!
+  supportEmail: String!
+  supportPhone: String
+  addressLine1: String
+  city: String
+  region: String
+  postal: String
+  country: String!
+  socialInstagram: String
+  socialTiktok: String
+  socialX: String
+  heroImageUrl: String
+  heroTitle: String
+  heroTagline: String
+}
+
+input AdminUpdateShopSettingsInput {
+  shopName: String
+  taxRateBps: Int
+  inventoryReservationTtlSeconds: Int
+  themePrimary: String
+  themeBg: String
+  themeSurface: String
+  themeInk: String
+  supportEmail: String
+  supportPhone: String
+  addressLine1: String
+  city: String
+  region: String
+  postal: String
+  country: String
+  socialInstagram: String
+  socialTiktok: String
+  socialX: String
+  heroImageUrl: String
+  heroTitle: String
+  heroTagline: String
+}
+
+extend type Query {
+  adminListDiscountCodes(active: Boolean): [DiscountCode!]!
+  adminListShippingMethods: [ShippingMethod!]!
+  listApplicableShippingMethods(sessionToken: String!): [ShippingMethod!]!
+  getShopSettings: ShopSettings!
+}
+
+extend type Mutation {
+  adminCreateDiscountCode(input: AdminCreateDiscountInput!): DiscountCode!
+  adminUpdateDiscountCode(id: ID!, input: AdminUpdateDiscountInput!): DiscountCode!
+  adminRemoveDiscountCode(id: ID!): Boolean!
+
+  adminCreateShippingMethod(input: AdminUpsertShippingMethodInput!): ShippingMethod!
+  adminUpdateShippingMethod(id: ID!, input: AdminUpsertShippingMethodInput!): ShippingMethod!
+  adminRemoveShippingMethod(id: ID!): Boolean!
+
+  adminUpdateShopSettings(input: AdminUpdateShopSettingsInput!): ShopSettings!
+}

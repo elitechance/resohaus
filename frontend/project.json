@@ -1,0 +1,44 @@
+{
+  "name": "frontend",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "frontend/src",
+  "prefix": "resohaus",
+  "tags": [],
+  "targets": {
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "buildTarget": "frontend:build",
+        "port": 7020,
+        "proxyConfig": "frontend/proxy.conf.json"
+      }
+    },
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "options": {
+        "outputPath": "dist/frontend",
+        "index": "frontend/src/index.html",
+        "browser": "frontend/src/main.ts",
+        "tsConfig": "frontend/tsconfig.app.json",
+        "polyfills": ["zone.js"],
+        "styles": ["frontend/src/styles.css"],
+        "scripts": [],
+        "assets": []
+      }
+    },
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "options": {
+        "polyfills": ["zone.js", "zone.js/testing"],
+        "tsConfig": "frontend/tsconfig.spec.json",
+        "karmaConfig": "frontend/karma.conf.js",
+        "styles": ["frontend/src/styles.css"]
+      }
+    },
+    "e2e": {
+      "command": "npx playwright test",
+      "options": { "cwd": "frontend" }
+    }
+  }
+}
